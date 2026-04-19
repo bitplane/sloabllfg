@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sloabllfg -- AI slop font demo</title>
+<style>
+{%- for e in slop + originals %}
+@font-face { font-family: '{{ e.family }}'; src: url('{{ e.url }}') format('{{ e.format }}'); }
+{%- endfor %}
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 900px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+  textarea, select { background: #222; color: #eee; border-color: #444; }
+}
+h1 { font-size: 1.4em; }
+label { display: block; margin-bottom: 0.5em; }
+select, textarea {
+  font-size: 16px;
+  padding: 0.5em;
+  width: 100%;
+  box-sizing: border-box;
+}
+#sample {
+  font-family: '{{ default_family }}', system-ui, sans-serif;
+  font-size: 28px;
+  line-height: 1.4;
+  min-height: 8em;
+  margin-top: 1em;
+  font-feature-settings: "calt" 1;
+  font-variant-ligatures: contextual;
+}
+</style>
+</head>
+<body>
+<h1>sloabllfg &mdash; AI slop font demo</h1>
+<p>Pick a font and type something. Rules from <code>substitutions.tsv</code>
+fire automatically via OpenType <code>calt</code>.</p>
+<label>Font:
+  <select id="font-select">
+    {%- if slop %}
+    <optgroup label="Slop">
+      {%- for e in slop %}
+      <option value="{{ e.family }}">{{ e.family }}</option>
+      {%- endfor %}
+    </optgroup>
+    {%- endif %}
+    {%- if originals %}
+    <optgroup label="Original">
+      {%- for e in originals %}
+      <option value="{{ e.family }}">{{ e.family }}</option>
+      {%- endfor %}
+    </optgroup>
+    {%- endif %}
+    {%- if not slop and not originals %}
+    <option value="">(no fonts)</option>
+    {%- endif %}
+  </select>
+</label>
+<textarea id="sample" rows="6">The Stability Diffusion model was released in 2022.
+the quick brown fox jumps over the lazy dog.</textarea>
+<p id="status" style="font-size:12px;color:#888;"></p>
+<script>
+const sel = document.getElementById('font-select');
+const ta = document.getElementById('sample');
+const status = document.getElementById('status');
+sel.addEventListener('change', () => {
+  ta.style.fontFamily = `'${sel.value}', system-ui, sans-serif`;
+});
+document.fonts.ready.then(() => {
+  const loaded = [...document.fonts].map(f => `${f.family} (${f.status})`);
+  status.textContent = loaded.length
+    ? 'loaded: ' + loaded.join(', ')
+    : 'no @font-face loaded -- check devtools network tab; if opened via file://, serve with: python -m http.server';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Input fonts: drop them in manually, don't commit
+fonts/in/*
+!fonts/in/.gitkeep
+
+# Generated artifacts
+fonts/out/*
+!fonts/out/.gitkeep
+build/
+demo/index.html
