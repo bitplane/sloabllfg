@@ -17,7 +17,7 @@ OUT_WOFF2 := $(patsubst %.ttf,%.woff2,$(OUT_TTF)) $(patsubst %.otf,%.woff2,$(OUT
 .PHONY: all build serve clean
 .PRECIOUS: fonts/out/%-slop.ttf fonts/out/%-slop.otf
 
-PORT ?= 8000
+PORT ?= 18765
 
 all: serve
 
